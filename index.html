@@ -62,6 +62,68 @@ body.dark{--glass-strong:rgba(36,40,37,.58);--glass-edge:rgba(255,255,255,.14);-
 @media(max-width:700px){.float-rail{right:8px;top:auto;bottom:14px;translate:0 0;display:flex;border-radius:18px;padding:6px}.float-rail button{width:36px;height:36px}.glass-island{top:8px}}
 @media(prefers-reduced-motion:reduce){.glass-island,.float-rail,.loupe{transition:none!important}.product,.product-visual span{animation:none!important}}
 
+
+/* Full-screen client experience */
+#immersiveExperience{position:fixed;inset:0;z-index:180;background:#f6f5f1;color:#20221e;display:none;flex-direction:column;overflow:hidden;font-family:Arial,"IBM Plex Sans Arabic",sans-serif}
+#immersiveExperience.active{display:flex;animation:fadeIn .28s ease}
+.immersive-browser{height:48px;flex:0 0 48px;background:#e9e8e4;border-bottom:1px solid #d8d7d1;display:flex;align-items:center;gap:12px;padding:0 16px;direction:ltr}
+.immersive-dots{display:flex;gap:6px}.immersive-dots i{width:10px;height:10px;border-radius:50%;background:#ef6a5b}.immersive-dots i:nth-child(2){background:#e7bd4a}.immersive-dots i:nth-child(3){background:#61b96a}
+.immersive-address{height:29px;max-width:620px;flex:1;margin:auto;border:1px solid #d5d4ce;background:#f7f7f5;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#777;font-size:11px;direction:ltr}
+.immersive-exit{border:0;border-radius:8px;background:#262923;color:white;padding:7px 12px;font-size:11px}
+.immersive-app{flex:1;min-height:0;overflow:auto;background:#faf9f6;position:relative}
+.immersive-site{min-height:100%;display:flex;flex-direction:column}
+.immersive-nav{height:72px;flex:0 0 72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);background:#fff;border-bottom:1px solid #ecebe6;gap:20px}
+.immersive-logo{font-weight:800;font-size:20px;letter-spacing:-.6px;white-space:nowrap}
+.immersive-links{display:flex;gap:clamp(12px,2.4vw,34px);align-items:center;color:#64665f;font-size:13px}
+.immersive-links button{border:0;background:none;padding:8px 2px;color:inherit}
+.immersive-links button:hover{color:#20221e}
+.immersive-nav-actions{display:flex;align-items:center;gap:10px}
+.immersive-pill{border:0;background:#263f33;color:white;border-radius:9px;padding:11px 17px;font-size:12px}
+.immersive-iconbtn{border:1px solid #e7e6e0;background:white;border-radius:10px;padding:10px 13px}
+.immersive-main{width:min(1240px,92%);margin:0 auto;padding:clamp(28px,5vw,65px) 0;flex:1}
+.immersive-hero{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,5vw,64px);align-items:center;margin-bottom:45px}
+.immersive-kicker{font-size:11px;letter-spacing:1.5px;color:#9b6c4f;font-weight:700}
+.immersive-hero h1{font-size:clamp(32px,5vw,62px);line-height:1.15;letter-spacing:-1.8px;margin:15px 0;color:#20221e}
+.immersive-hero p{font-size:15px;line-height:2;color:#77786f;max-width:490px}
+.immersive-hero img{width:100%;height:clamp(230px,32vw,410px);object-fit:cover;border-radius:22px}
+.immersive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.immersive-product{background:white;border:1px solid #eae9e3;border-radius:16px;padding:12px;transition:transform .35s,box-shadow .35s}
+.immersive-product:hover{transform:translateY(-5px);box-shadow:0 16px 35px #24251c12}
+.immersive-product img{width:100%;height:clamp(145px,18vw,225px);object-fit:cover;border-radius:11px;background:#eee}
+.immersive-product h3{font-size:14px;margin:13px 3px 5px}.immersive-product p{font-size:12px;color:#777;margin:0 3px 12px}
+.immersive-product .immersive-pill{width:100%;cursor:pointer}
+.immersive-section-title{display:flex;align-items:end;justify-content:space-between;margin:35px 0 18px}
+.immersive-section-title h2{font-size:23px;margin:0}.immersive-section-title span{font-size:12px;color:#85857c}
+.immersive-footer{padding:26px 5%;background:#20251f;color:#e9e9e2;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+.immersive-floating-cart{position:fixed;bottom:24px;left:24px;z-index:3;background:#263f33;color:white;border:0;border-radius:50px;padding:14px 20px;box-shadow:0 12px 30px #0002}
+.immersive-page{display:none}.immersive-page.active{display:block;animation:stagger .3s ease both}
+.immersive-detail{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start;background:#fff;padding:24px;border-radius:18px}
+.immersive-detail img{width:100%;height:440px;object-fit:cover;border-radius:14px}
+.immersive-detail h2{font-size:32px}.immersive-detail p{line-height:2;color:#74756d}
+.immersive-options{display:flex;gap:9px;margin:18px 0;flex-wrap:wrap}.immersive-options button{border:1px solid #ddd;border-radius:9px;background:white;padding:9px 14px}.immersive-options button.selected{border-color:#263f33;background:#eaf0eb}
+.immersive-cart-row{display:grid;grid-template-columns:75px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #eee}.immersive-cart-row img{width:75px;height:75px;object-fit:cover;border-radius:10px}
+.immersive-hand{position:fixed;z-index:220;width:38px;height:48px;pointer-events:none;left:50%;top:50%;opacity:0;filter:drop-shadow(0 3px 3px #0003);transition:opacity .25s;transform:translate(-8px,-5px)}
+.immersive-hand.active{opacity:1}.immersive-hand:before{content:"👆";font-size:34px;display:block}
+.immersive-chat{position:fixed;z-index:210;inset:0;background:#0006;display:none;align-items:center;justify-content:center;padding:20px}
+.immersive-chat.active{display:flex}
+.wa-window{width:min(920px,100%);height:min(650px,90vh);display:grid;grid-template-columns:300px 1fr;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 25px 90px #0004;direction:ltr}
+.wa-sidebar{background:#fff;border-right:1px solid #e9e9e9;display:flex;flex-direction:column}
+.wa-top{height:60px;background:#f0f2f5;display:flex;align-items:center;padding:0 18px;justify-content:space-between;font-weight:700;color:#41534b}
+.wa-contact{padding:17px;border-bottom:1px solid #eee;display:flex;gap:12px;align-items:center}
+.wa-avatar{width:42px;height:42px;border-radius:50%;background:#dce9df;display:grid;place-items:center;font-size:19px}
+.wa-contact small{display:block;color:#888;margin-top:5px}
+.wa-conversation{display:flex;flex-direction:column;background:#efeae2;min-width:0}
+.wa-chat-head{background:#f0f2f5;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.wa-messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:10px;background-color:#efeae2;background-image:radial-gradient(#d8d1c6 0.65px,transparent .65px);background-size:14px 14px}
+.wa-bubble{max-width:78%;padding:10px 13px;border-radius:9px;background:#fff;font-size:13px;line-height:1.6;box-shadow:0 1px 1px #0001;align-self:flex-start}
+.wa-bubble.mine{align-self:flex-end;background:#d9fdd3}
+.wa-compose{display:flex;gap:9px;padding:12px;background:#f0f2f5;align-items:center}
+.wa-compose input{flex:1;min-width:0;border:0;border-radius:24px;padding:13px 17px;background:#fff;outline:none}
+.wa-compose button{border:0;border-radius:50%;width:42px;height:42px;background:#168b69;color:white;font-size:18px}
+.wa-real{background:#168b69!important}
+@media(max-width:760px){.immersive-nav{height:60px;padding:0 15px}.immersive-links{display:none}.immersive-hero{grid-template-columns:1fr}.immersive-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.immersive-main{width:94%}.immersive-detail{grid-template-columns:1fr}.immersive-detail img{height:260px}.wa-window{grid-template-columns:1fr}.wa-sidebar{display:none}.immersive-browser{height:42px;flex-basis:42px}.immersive-address{font-size:9px}}
+@media(max-width:420px){.immersive-grid{grid-template-columns:1fr 1fr}.immersive-product img{height:130px}.immersive-nav-actions .immersive-pill{padding:9px}.immersive-hero h1{font-size:34px}}
+
 </style></head>
 <body>
 <svg id="goo-filter" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></svg>
@@ -98,6 +160,23 @@ body.dark{--glass-strong:rgba(36,40,37,.58);--glass-edge:rgba(255,255,255,.14);-
 <div class="section-head" id="settings"><div><h2>إعدادات العرض</h2><p>الأصوات والحركة ومؤثرات العرض.</p></div></div><div class="experience"><div><h2>المؤثرات الصوتية والمرئية</h2><p>الأصوات تُنشأ محلياً عبر Web Audio API ولا تُحمّل أي ملفات خارجية.</p></div><div class="experience-actions"><button class="btn" id="soundBtn">الصوت: مفعّل</button><button class="btn" id="motionBtn">الحركة: مفعّلة</button></div></div>
 </main></div>
 <div class="toast" id="toast"></div><div class="ghost-cursor" id="ghost"></div>
+
+<div id="immersiveExperience" aria-label="تجربة التطبيق بملء الشاشة">
+ <div class="immersive-browser"><div class="immersive-dots"><i></i><i></i><i></i></div><div class="immersive-address" id="immersiveAddress">https://demo.seifshowcase.app</div><button class="immersive-exit" id="immersiveExit">✕ إنهاء التجربة</button></div>
+ <div class="immersive-app" id="immersiveApp"></div>
+ <button class="immersive-floating-cart" id="immersiveCartButton">السلة · <span id="immersiveCartCount">0</span></button>
+</div>
+<div class="immersive-hand" id="immersiveHand">👆</div>
+<div class="immersive-chat" id="immersiveChat">
+ <div class="wa-window">
+  <aside class="wa-sidebar"><div class="wa-top">WhatsApp <button id="waCloseSide" style="border:0;background:none">✕</button></div><div class="wa-contact"><div class="wa-avatar">👤</div><div><b id="waSideName">خدمة العملاء</b><small>آخر ظهور منذ لحظات</small></div></div></aside>
+  <section class="wa-conversation"><div class="wa-chat-head"><div class="wa-avatar">👤</div><div style="flex:1"><b id="waChatName">خدمة العملاء</b><small style="display:block;color:#777;margin-top:4px">متصل الآن · محادثة تجريبية</small></div><button id="waClose" style="border:0;background:none;font-size:20px">✕</button></div>
+   <div class="wa-messages" id="waMessages"><div class="wa-bubble">مرحباً بك 👋 كيف يمكننا مساعدتك؟</div><div class="wa-bubble mine">أريد الاستفسار عن أحد المنتجات.</div><div class="wa-bubble">بكل سرور، يسعدنا مساعدتك.</div></div>
+   <form class="wa-compose" id="waCompose"><input id="waMessage" placeholder="اكتب رسالة..." autocomplete="off"><button type="submit">➤</button></form>
+   <div style="padding:0 12px 12px;background:#f0f2f5;display:flex;gap:8px;align-items:center"><input id="waPhone" placeholder="رقم واتساب مع رمز الدولة، مثال 216..." style="flex:1;min-width:0;border:1px solid #ddd;border-radius:8px;padding:9px;font-size:11px"><button class="immersive-pill wa-real" id="waSendReal" style="white-space:nowrap">فتح واتساب الحقيقي ↗</button></div>
+  </section>
+ </div>
+</div>
 <div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><div><span class="stage-badge" id="stageBadge">تجربة تفاعلية</span><h2 id="modalTitle">تجربة التطبيق</h2></div><button class="close" id="closeModal">×</button></div><div class="demo-screen" id="demoScreen"></div>
 <div class="timeline" id="timeline" title="اسحب أو اضغط للانتقال بين المراحل"><div class="timeline-fill" id="timelineFill"></div></div><div class="timeline-labels" id="timelineLabels"></div>
 <div class="demo-controls"><button class="btn primary" id="nextStep">الخطوة التالية ←</button><button class="btn" id="autoStep">▷ تشغيل تلقائي</button><button class="btn" id="stopAuto">Ⅱ إيقاف</button><button class="btn" id="resetDemo">إعادة</button><label class="btn">السرعة <select id="speedSelect" style="border:0;background:transparent;color:inherit"><option value="2200">هادئة</option><option value="1500" selected>عادية</option><option value="800">سريعة</option></select></label><button class="btn" id="legacyBtn">مقارنة الأداء: فوري</button></div></div></div>
@@ -195,6 +274,66 @@ let dragging=false,dx=0,dy=0;$('#dragHandle').addEventListener('pointerdown',e=>
 document.addEventListener('pointermove',e=>{const g=$('#ghost');if(g.classList.contains('visible')){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'}});
 $('#modal').addEventListener('click',()=>{});window.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.classList.remove('open');if($('#modal').classList.contains('open'))$('#closeModal').click()}});
 if(reduced){motionOn=false;document.body.classList.add('reduced-motion')}
+
+/* Immersive full application simulator */
+const immersive=$('#immersiveExperience'), immersiveApp=$('#immersiveApp');
+let immersivePage='home', immersiveCart=[], immersiveProduct=0, immersiveAuto=false, handAnimation=null;
+const productPhotos={
+ food:['https://images.unsplash.com/photo-157 pizza','https://images.unsplash.com/photo-1568901346375-23c9450c58cd','https://images.unsplash.com/photo-1512621776951-a57141f2eefd'],
+ fashion:['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab','https://images.unsplash.com/photo-1529139574466-a303027c1d8b','https://images.unsplash.com/photo-1542291026-7eec264c27ff'],
+ company:['https://images.unsplash.com/photo-1497366754035-f200968a6e72','https://images.unsplash.com/photo-1497366811353-6870744d04b2','https://images.unsplash.com/photo-1497366216548-37526070297c'],
+ delivery:['https://images.unsplash.com/photo-1607082349566-187342175e2f','https://images.unsplash.com/photo-1558618666-fcd25c85cd64','https://images.unsplash.com/photo-1542291026-7eec264c27ff'],
+ tech:['https://images.unsplash.com/photo-151170 ?auto=format','https://images.unsplash.com/photo-1516035069371-29a1b244cc32','https://images.unsplash.com/photo-1505740420928-5e560c06d30e'],
+ books:['https://images.unsplash.com/photo-1544716278-ca5e3f4abae8','https://images.unsplash.com/photo-1507842217343-583bb7270b66','https://images.unsplash.com/photo-1455390582262-044cdead277a']
+};
+const cleanPhotos={
+ food:['https://images.unsplash.com/photo-157 pizza?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85'],
+ fashion:['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85'],
+ company:['https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85'],
+ delivery:['https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85'],
+ tech:['https://images.unsplash.com/photo-151170 ?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85'],
+ books:['https://images.unsplash.com/photo-1544716278-ca5e3f4abae8?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85','https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85']
+};
+function currentProducts(){return data[current].products.map((p,i)=>({name:p[0],price:Number(p[1].replace(/[^0-9.]/g,'')),image:cleanPhotos[current][i],desc:'منتج مختار بعناية، بتفاصيل وجودة مناسبة للاستخدام اليومي.'}))}
+function appBrand(){return ({food:'MAISON · مطعم',fashion:'ATELIER · متجر الأزياء',company:'NOVA STUDIO',delivery:'WASSEL · توصيل',tech:'TECH POINT',books:'PAPER & CO'})[current]}
+function appHero(){return ({food:['نكهات تستحق التجربة','أطباق طازجة ومكونات مختارة بعناية. اطلب وجبتك المفضلة واستمتع بتجربة سهلة.'],fashion:['أسلوبك يبدأ من هنا','اكتشف قطعاً مختارة بعناية، بتصاميم مريحة وتفاصيل أنيقة.'],company:['نبني أفكاراً تصنع الفرق','حلول رقمية واستراتيجيات عملية تساعد أعمالك على النمو.'],delivery:['كل ما تحتاجه، يصل إليك','اطلب بسهولة وتابع طلبك خطوة بخطوة حتى باب منزلك.'],tech:['التقنية التي تناسب يومك','اكتشف أجهزة وإكسسوارات مختارة مع تفاصيل واضحة ومقارنة سهلة.'],books:['مساحة للمعرفة والإبداع','كتب وأدوات مدرسية ومستلزمات تساعدك على التعلم والإبداع.']})[current]}
+function appPrice(n){return n.toLocaleString('fr-TN',{maximumFractionDigits:2})+' د.ت'}
+function renderImmersive(){
+ const p=currentProducts(),hero=appHero(),brand=appBrand();
+ $('#immersiveAddress').textContent='https://'+current+'.seifshowcase.app/'+(immersivePage==='home'?'':immersivePage);
+ $('#immersiveCartCount').textContent=immersiveCart.reduce((a,x)=>a+x.qty,0);
+ const nav='<nav class="immersive-nav"><div class="immersive-logo">'+brand+'</div><div class="immersive-links"><button data-page="home">الرئيسية</button><button data-page="products">المنتجات</button><button data-page="about">من نحن</button><button data-page="contact">تواصل معنا</button></div><div class="immersive-nav-actions"><button class="immersive-iconbtn" data-page="cart">السلة ('+immersiveCart.reduce((a,x)=>a+x.qty,0)+')</button><button class="immersive-pill" data-page="contact">تواصل معنا</button></div></nav>';
+ const products='<div class="immersive-section-title"><h2>اختياراتنا لك</h2><span>منتجات مختارة · جودة تستحق الثقة</span></div><div class="immersive-grid">'+p.map((x,i)=>'<article class="immersive-product"><img src="'+x.image+'" alt="'+x.name+'" loading="lazy"><h3>'+x.name+'</h3><p>'+appPrice(x.price)+'</p><button class="immersive-pill" data-product="'+i+'">عرض التفاصيل</button></article>').join('')+'</div>';
+ let body='';
+ if(immersivePage==='home')body='<section class="immersive-hero"><div><span class="immersive-kicker">اكتشف التجربة</span><h1>'+hero[0]+'</h1><p>'+hero[1]+'</p><button class="immersive-pill" data-page="products">تصفح الآن ←</button></div><img src="'+p[0].image+'" alt="صورة رئيسية للمجال"></section>'+products;
+ if(immersivePage==='products')body='<div class="immersive-section-title"><h2>كل المنتجات</h2><span>اختر المنتج لعرض التفاصيل</span></div>'+products;
+ if(immersivePage==='detail'){const x=p[immersiveProduct];body='<div class="immersive-detail"><img src="'+x.image+'" alt="'+x.name+'"><div><span class="immersive-kicker">تفاصيل المنتج</span><h2>'+x.name+'</h2><h3>'+appPrice(x.price)+'</h3><p>'+x.desc+'</p><p>متوفر حالياً · توصيل داخل تونس</p><div class="immersive-options"><button class="selected">الخيار الأساسي</button><button>خيار إضافي</button></div><button class="immersive-pill" data-add="'+immersiveProduct+'">أضف إلى السلة</button><button class="immersive-iconbtn" data-page="products">العودة للمنتجات</button></div></div>'}
+ if(immersivePage==='cart')body='<div class="immersive-section-title"><h2>سلة التسوق</h2><span>'+immersiveCart.reduce((a,x)=>a+x.qty,0)+' عناصر</span></div>'+(immersiveCart.length?immersiveCart.map(x=>'<div class="immersive-cart-row"><img src="'+x.image+'"><div><b>'+x.name+'</b><p>'+appPrice(x.price)+' · الكمية '+x.qty+'</p></div><b>'+appPrice(x.price*x.qty)+'</b></div>').join('')+'<div style="text-align:left;padding:25px 0"><h2>الإجمالي: '+appPrice(immersiveCart.reduce((a,x)=>a+x.price*x.qty,0))+'</h2><button class="immersive-pill" id="immersiveCheckout">متابعة وإتمام الطلب</button></div>':'<p>السلة فارغة حالياً. تصفح المنتجات وأضف ما يعجبك.</p><button class="immersive-pill" data-page="products">تصفح المنتجات</button>');
+ if(immersivePage==='checkout')body='<div style="max-width:650px;margin:auto;background:white;padding:28px;border-radius:18px"><h2>إتمام الطلب</h2><p>أدخل بياناتك لإكمال الطلب التجريبي.</p><form id="immersiveOrder" style="display:grid;gap:12px"><input required placeholder="الاسم الكامل" style="padding:14px;border:1px solid #ddd;border-radius:9px"><input required placeholder="رقم الهاتف" style="padding:14px;border:1px solid #ddd;border-radius:9px"><input required placeholder="العنوان بالتفصيل" style="padding:14px;border:1px solid #ddd;border-radius:9px"><select style="padding:14px;border:1px solid #ddd;border-radius:9px"><option>الدفع عند الاستلام (تجريبي)</option><option>طريقة أخرى</option></select><button class="immersive-pill">تأكيد الطلب التجريبي</button></form></div>';
+ if(immersivePage==='about')body='<div style="max-width:780px;margin:auto;background:white;padding:35px;border-radius:18px"><span class="immersive-kicker">قصتنا</span><h1>نهتم بالتفاصيل التي تصنع الفرق.</h1><p style="line-height:2;color:#777">نقدم تجربة متكاملة تجمع الجودة والوضوح والاهتمام بالعميل. هذا نموذج حي قابل للتخصيص حسب نشاطك وهويتك.</p><button class="immersive-pill" data-page="contact">تواصل معنا</button></div>';
+ if(immersivePage==='contact')body='<div style="max-width:760px;margin:auto;background:white;padding:30px;border-radius:18px"><h2>نحن هنا لمساعدتك</h2><p>اختر الطريقة التي تناسبك للتواصل مع فريقنا.</p><form id="immersiveContact" style="display:grid;gap:12px"><input required placeholder="اسمك" style="padding:14px;border:1px solid #ddd;border-radius:9px"><input required type="email" placeholder="بريدك الإلكتروني" style="padding:14px;border:1px solid #ddd;border-radius:9px"><textarea required placeholder="اكتب رسالتك..." style="padding:14px;border:1px solid #ddd;border-radius:9px;min-height:120px"></textarea><button class="immersive-pill">إرسال الرسالة التجريبية</button></form><button class="immersive-iconbtn" id="immersiveWhatsApp" style="margin-top:14px">محادثة واتساب ↗</button></div>';
+ immersiveApp.innerHTML='<div class="immersive-site">'+nav+'<main class="immersive-main"><div class="immersive-page active">'+body+'</div></main><footer class="immersive-footer"><b>'+brand+'</b><span>نموذج تفاعلي من SEIF SHOWCASE · جميع الحقوق محفوظة</span><button data-page="contact" style="background:none;color:inherit;border:0">اتصل بنا</button></footer></div>';
+ immersiveApp.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{immersivePage=b.dataset.page;renderImmersive();immersiveApp.scrollTo({top:0,behavior:reduced?'auto':'smooth'});handMoveTo(b)});
+ immersiveApp.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{immersiveProduct=+b.dataset.product;immersivePage='detail';renderImmersive();immersiveApp.scrollTo({top:0,behavior:'smooth'})});
+ immersiveApp.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const item=p[+b.dataset.add],old=immersiveCart.find(x=>x.name===item.name);if(old)old.qty++;else immersiveCart.push({...item,qty:1});renderImmersive();toast('تمت إضافة '+item.name+' إلى السلة')});
+ $('#immersiveCheckout')?.addEventListener('click',()=>{immersivePage='checkout';renderImmersive()});
+ $('#immersiveOrder')?.addEventListener('submit',e=>{e.preventDefault();immersiveCart=[];immersivePage='home';renderImmersive();toast('تم تسجيل الطلب التجريبي داخل العرض')});
+ $('#immersiveContact')?.addEventListener('submit',e=>{e.preventDefault();toast('تم تسجيل الرسالة في النموذج التجريبي')});
+ $('#immersiveWhatsApp')?.addEventListener('click',openWhatsAppChat);
+}
+function handMoveTo(el){if(!immersiveAuto||reduced||!el)return;const r=el.getBoundingClientRect(),hand=$('#immersiveHand');hand.classList.add('active');const x=r.left+r.width/2,y=r.top+r.height/2;hand.animate([{left:hand.style.left||'75%',top:hand.style.top||'80%'},{left:x+'px',top:y+'px'}],{duration:850,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});}
+function openImmersive(id,auto=false){current=id;step=0;cart=[];immersiveCart=[];immersivePage='home';immersiveAuto=auto;renderImmersive();immersive.classList.add('active');$('#immersiveHand').classList.toggle('active',auto);$('#glassIsland').classList.add('active');updateIsland(auto?'العرض السينمائي · تجربة كاملة':'التجربة الكاملة مفتوحة');if(auto)runHandTour();if(immersive.requestFullscreen&&!reduced)immersive.requestFullscreen().catch(()=>{});}
+function runHandTour(){if(!immersiveAuto||reduced)return;const moves=['[data-page="products"]','[data-product="0"]','[data-add="0"]','[data-page="cart"]'];let i=0;const tick=()=>{if(!immersiveAuto||!immersive.classList.contains('active'))return;const el=immersiveApp.querySelector(moves[i]);if(el){handMoveTo(el);if(i===0){immersivePage='products';renderImmersive()}else if(i===1){immersiveProduct=0;immersivePage='detail';renderImmersive()}else if(i===2){const p=currentProducts()[0];immersiveCart.push({...p,qty:1});renderImmersive()}else{immersivePage='cart';renderImmersive()}}i=(i+1)%moves.length;handAnimation=setTimeout(tick,1900)};handAnimation=setTimeout(tick,800)}
+function closeImmersive(){immersiveAuto=false;clearTimeout(handAnimation);immersive.classList.remove('active');$('#immersiveHand').classList.remove('active');$('#immersiveChat').classList.remove('active');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('#glassIsland').classList.remove('active')}
+function openWhatsAppChat(){const name=appBrand();$('#waChatName').textContent=name+' · خدمة العملاء';$('#waSideName').textContent=name;$('#immersiveChat').classList.add('active');}
+$('#immersiveExit').onclick=closeImmersive;$('#immersiveCartButton').onclick=()=>{immersivePage='cart';renderImmersive();immersiveApp.scrollTo({top:0,behavior:'smooth'})};
+$('#waClose').onclick=()=>$('#immersiveChat').classList.remove('active');$('#waCloseSide').onclick=()=>$('#immersiveChat').classList.remove('active');
+$('#waCompose').onsubmit=e=>{e.preventDefault();const input=$('#waMessage'),v=input.value.trim();if(!v)return;const bubble=document.createElement('div');bubble.className='wa-bubble mine';bubble.textContent=v;$('#waMessages').append(bubble);input.value='';$('#waMessages').scrollTop=$('#waMessages').scrollHeight;};
+$('#waSendReal').onclick=()=>{const phone=$('#waPhone').value.replace(/\D/g,''),message=$('#waMessage').value.trim()||'مرحباً، أود الاستفسار عن خدماتكم.';if(phone.length<8){toast('أدخل رقم واتساب مع رمز الدولة أولاً');$('#waPhone').focus();return}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener');};
+$('.open-demo').forEach(b=>b.onclick=()=>openImmersive(b.dataset.demo,false));
+$('.cinema').forEach(b=>b.onclick=()=>openImmersive(b.dataset.demo,true));
+$('#startBtn').onclick=()=>openImmersive('fashion',true);$('#cinemaAll').onclick=()=>openImmersive('food',true);
+
 updateIsland('SEIF SHOWCASE · جاهز للتجربة');$('#floatPlay').textContent='▶';
 })();
 </script></body></html>
