@@ -107,7 +107,7 @@ if(motionOn&&!reduced){screen.querySelectorAll('.product').forEach((el,i)=>{el.s
 function openDemo(id,auto=false){current=id;step=0;cart=[];cinemaMode=auto;render();$('#modal').classList.add('open');if(auto){$('#ghost').classList.add('visible','autoplay');startAuto()}else $('#ghost').classList.remove('visible')}
 function next(){if(step<data[current].labels.length-1){step++;render()}else{stopAuto();toast('انتهى العرض — جرّب التطبيق بنفسك');success()}}
 function startAuto(){stopAuto();$('#ghost').classList.add('visible','autoplay');timer=setInterval(()=>{if(step<data[current].labels.length-1){next()}else{stopAuto();toast('اكتملت التجربة السينمائية');success()}},legacy?3200:+$('#speedSelect').value)}
-function stopAuto(){clearInterval(timer);timer=null;$('#ghost').classList.remove('visible')}
+function stopAuto(){clearInterval(timer);timer=null;$('#ghost').classList.remove('visible','autoplay')}
 $$('.open-demo').forEach(b=>b.onclick=()=>openDemo(b.dataset.demo));$$('.cinema').forEach(b=>b.onclick=()=>openDemo(b.dataset.demo,true));
 $('#nextStep').onclick=next;$('#autoStep').onclick=startAuto;$('#stopAuto').onclick=()=>{stopAuto();toast('تم إيقاف العرض')};$('#resetDemo').onclick=()=>{stopAuto();step=0;cart=[];render()};$('#closeModal').onclick=()=>{stopAuto();$('#modal').classList.remove('open')};$('#modal').onclick=e=>{if(e.target===$('#modal'))$('#closeModal').click()};
 $('#timeline').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();step=Math.min(data[current].labels.length-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*data[current].labels.length)));render()};
