@@ -172,7 +172,7 @@ $('.demo-card').forEach(card=>{
 });
 
 $('.open-demo').forEach(b=>b.onclick=()=>openDemo(b.dataset.demo));$$('.cinema').forEach(b=>b.onclick=()=>openDemo(b.dataset.demo,true));
-$('#nextStep').onclick=next;$('#autoStep').onclick=startAuto;$('#stopAuto').onclick=()=>{stopAuto();toast('تم إيقاف العرض')};$('#resetDemo').onclick=()=>{stopAuto();step=0;cart=[];render()};$('#closeModal').onclick=()=>{stopAuto();$('#modal').classList.remove('open')};$('#modal').onclick=e=>{if(e.target===$('#modal'))$('#closeModal').click()};
+$('#nextStep').onclick=next;$('#autoStep').onclick=startAuto;$('#stopAuto').onclick=()=>{stopAuto();toast('تم إيقاف العرض')};$('#resetDemo').onclick=()=>{stopAuto();step=0;cart=[];render()};$('#closeModal').onclick=()=>{stopAuto();$('#modal').classList.remove('open');$('#glassIsland').classList.remove('active');$('#floatPlay').textContent='▶'};$('#modal').onclick=e=>{if(e.target===$('#modal'))$('#closeModal').click()};
 $('#timeline').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();step=Math.min(data[current].labels.length-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*data[current].labels.length)));render()};
 $('#speedSelect').onchange=()=>{if(timer)startAuto()};
 $('#legacyBtn').onclick=()=>{legacy=!legacy;$('#legacyBtn').textContent='مقارنة الأداء: '+(legacy?'تقليدي أبطأ':'فوري');if(timer)startAuto();toast(legacy?'تم تفعيل محاكاة الاستجابة التقليدية':'عادت الاستجابة الفورية')};
