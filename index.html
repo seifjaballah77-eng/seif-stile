@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>SEIF SHOWCASE — Interactive App Studio</title>
+  <meta name="description" content="SEIF SHOWCASE — معرض حي وتجارب تفاعلية لتطبيقات الأعمال والمتاجر والخدمات.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+    :root{--bg:#f7f6f2;--panel:#fffefa;--soft:#efece6;--ink:#1c1b19;--muted:#77756f;--line:#e4e0d8;--accent:#2d4a3e;--accent2:#c85a32;--shadow:0 14px 40px #29251b0d;--radius:18px;--sidebar:260px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","DM Sans",sans-serif;min-height:100vh}
+    button,input{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr)}
+    .sidebar{height:100vh;position:sticky;top:0;padding:22px 16px;border-left:1px solid var(--line);background:color-mix(in srgb,var(--panel) 86%,transparent);backdrop-filter:blur(14px);display:flex;flex-direction:column;z-index:10}
+    .brand{display:flex;align-items:center;gap:11px;padding:5px 10px 25px}.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 16px "DM Sans";letter-spacing:-1px}.brand strong{display:block;font:700 16px "DM Sans";letter-spacing:1.3px;direction:ltr}.brand small{color:var(--muted);font-size:10px;letter-spacing:2px;direction:ltr;display:block;margin-top:3px}
+    .nav-label{font-size:10px;color:#99958c;padding:12px 13px 8px;letter-spacing:1px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#69675f;text-align:right;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}.nav button:hover{background:var(--soft);color:var(--ink)}.nav button.active{background:#e8eee9;color:var(--accent);font-weight:600}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.side-note{padding:14px;background:var(--soft);border-radius:14px;font-size:11px;color:var(--muted);line-height:1.8}.theme-btn{margin-top:10px;width:100%;border:1px solid var(--line);background:transparent;border-radius:12px;padding:10px;color:var(--ink);text-align:right;font-size:12px}
+    main{min-width:0;padding:28px clamp(18px,4vw,54px) 60px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}.crumb{color:var(--muted);font-size:12px}.top-actions{display:flex;gap:9px;align-items:center}.outline,.primary,.quiet{border-radius:11px;padding:10px 15px;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.primary{background:var(--accent);color:white;border-color:var(--accent)}.quiet{background:transparent}.menu-toggle{display:none}
+    .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:25px;align-items:center;margin-bottom:36px}.eyebrow{color:var(--accent2);font-size:11px;font-weight:600;letter-spacing:1px}.hero h1{font-size:clamp(29px,4vw,48px);line-height:1.35;letter-spacing:-1.4px;margin:13px 0}.hero p{color:var(--muted);line-height:2;font-size:14px;max-width:570px}.hero-visual{min-height:220px;background:var(--soft);border-radius:24px;padding:20px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.mini-window{width:88%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow);transform:rotate(-3deg)}.window-top{display:flex;gap:5px;padding-bottom:10px;border-bottom:1px solid var(--line)}.window-top i{width:7px;height:7px;border-radius:50%;background:#c9c3b8}.mock-content{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px}.mock-tile{height:70px;border-radius:9px;background:#e9e4d9}.mock-tile:nth-child(2){background:#dce5dc}.mock-tile:nth-child(3){background:#ead6c9}.mock-tile:nth-child(4){background:#dfe3e7}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 16px}.section-head h2{font-size:19px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 12px;border-radius:30px;font-size:11px}.filter.active{background:var(--accent);border-color:var(--accent);color:white}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.demo-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;transition:transform .2s,border-color .2s;box-shadow:0 4px 16px #29251b05}.demo-card:hover{transform:translateY(-3px);border-color:#c7c1b5}.demo-art{height:145px;border-radius:13px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.art-food{background:#f0dfd0}.art-fashion{background:#e2e8df}.art-company{background:#e4e7eb}.art-delivery{background:#f0e8cb}.art-tech{background:#dce7e9}.art-books{background:#eadfd8}.product-shape{width:82px;height:82px;border-radius:24px;background:#c85a32;box-shadow:18px 12px 0 #d89b6b;transform:rotate(-10deg)}.art-fashion .product-shape{background:#3c5145;box-shadow:18px 12px 0 #bdc5ae;border-radius:50% 50% 12px 12px}.art-company .product-shape{background:#52657b;box-shadow:18px 12px 0 #aeb9c5;border-radius:10px}.art-delivery .product-shape{background:#d49b38;box-shadow:18px 12px 0 #e5c98a;border-radius:16px}.art-tech .product-shape{background:#567b83;box-shadow:18px 12px 0 #aac3c5;border-radius:20px}.art-books .product-shape{background:#a65b43;box-shadow:18px 12px 0 #d3a58f;border-radius:7px}.card-meta{display:flex;align-items:center;justify-content:space-between;margin:13px 2px 5px}.card-meta h3{font-size:14px;margin:0}.tag{font-size:10px;color:var(--muted);background:var(--soft);padding:5px 8px;border-radius:20px}.demo-card p{font-size:11px;color:var(--muted);line-height:1.8;margin:6px 2px 13px}.card-actions{display:flex;gap:7px}.card-actions button{flex:1;padding:9px 7px;font-size:11px}
+    .experience{margin-top:35px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}.experience h2{font-size:17px;margin:0 0 6px}.experience p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}.experience-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .toast{position:fixed;bottom:22px;left:22px;background:var(--ink);color:white;padding:12px 17px;border-radius:12px;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:50}.toast.show{opacity:1;transform:translateY(0)}
+    .modal-backdrop{position:fixed;inset:0;background:#15161366;display:none;align-items:center;justify-content:center;padding:18px;z-index:40}.modal-backdrop.open{display:flex}.modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--panel);border-radius:22px;padding:22px;box-shadow:0 25px 80px #0002}.modal-head{display:flex;align-items:center;justify-content:space-between}.modal-head h2{font-size:18px}.close{border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;font-size:18px}.demo-screen{margin-top:15px;border:1px solid var(--line);border-radius:15px;padding:18px;min-height:250px;background:var(--bg)}.demo-screen h3{margin:0 0 8px}.demo-screen p{font-size:12px;color:var(--muted);line-height:1.8}.demo-items{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.demo-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:11px}.demo-item b{display:block;font-size:21px;margin-bottom:7px}.demo-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+    body.dark{--bg:#141517;--panel:#1e2023;--soft:#282a2e;--ink:#eae8e3;--muted:#aaa79f;--line:#34373c;--accent:#d4a373;--accent2:#d4a373;--shadow:0 14px 40px #0003}body.dark .nav button.active{background:#3b332c;color:#e9bd91}body.dark .hero-visual{background:#25272a}body.dark .art-food{background:#46382f}body.dark .art-fashion{background:#303d34}body.dark .art-company{background:#303943}body.dark .art-delivery{background:#423b2a}body.dark .art-tech{background:#2b3b3d}body.dark .art-books{background:#40332f}
+    @media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr .7fr}.shell{grid-template-columns:220px minmax(0,1fr)}}
+    @media(max-width:700px){.shell{display:block}.sidebar{position:fixed;right:0;top:0;width:270px;transform:translateX(105%);transition:transform .25s;box-shadow:-15px 0 40px #0001}.sidebar.open{transform:translateX(0)}.menu-toggle{display:inline-flex}.hero{grid-template-columns:1fr}.hero-visual{min-height:170px}.cards{grid-template-columns:1fr 1fr}.topbar{margin-bottom:25px}main{padding:18px 15px 45px}.experience{grid-template-columns:1fr}.demo-art{height:120px}}
+    @media(max-width:430px){.cards{grid-template-columns:1fr}.top-actions .outline{display:none}.hero h1{font-size:30px}.demo-items{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><div><strong>SEIF SHOWCASE</strong><small>INTERACTIVE STUDIO</small></div></div>
+    <div class="nav-label">مساحة العمل</div>
+    <nav class="nav">
+      <button class="active" data-target="home"><span class="ico">⌂</span>الرئيسية</button>
+      <button data-target="gallery"><span class="ico">▦</span>معرض التطبيقات</button>
+      <button data-target="cinema"><span class="ico">▷</span>العرض السينمائي</button>
+      <button data-target="customize"><span class="ico">◈</span>استوديو التخصيص</button>
+      <button data-target="saved"><span class="ico">▤</span>تصاميم الحرفاء</button>
+    </nav>
+    <div class="nav-label">الأدوات</div>
+    <nav class="nav">
+      <button data-target="preview"><span class="ico">▣</span>معاينة الأجهزة</button>
+      <button data-target="settings"><span class="ico">⚙</span>الإعدادات</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="side-note">نماذج حقيقية قابلة للتجربة، وليست صوراً أو فيديوهات ثابتة.</div>
+      <button class="theme-btn" id="themeBtn">◐ تبديل الوضع الفاتح / الداكن</button>
+    </div>
+  </aside>
+  <main id="home">
+    <header class="topbar"><div class="crumb">مساحة العرض / <b>الرئيسية</b></div><div class="top-actions"><button class="quiet menu-toggle" id="menuToggle">☰ القائمة</button><button class="outline" id="previewBtn">معاينة العرض</button><button class="primary" id="startBtn">ابدأ العرض السينمائي ←</button></div></header>
+    <section class="hero">
+      <div><div class="eyebrow">DESIGN THAT FEELS REAL</div><h1>خلّي الحريف يجرّب<br>قبل ما يقرّر.</h1><p>معرض حيّ لتطبيقاتك: اختَر مجالاً، شاهد تجربة تلقائية متكاملة، ثم اترك للحريف حرية التفاعل مع النموذج بنفسه.</p><div class="top-actions"><button class="primary" id="browseBtn">استكشف النماذج</button><button class="outline" id="howBtn">كيف يعمل العرض؟</button></div></div>
+      <div class="hero-visual"><div class="mini-window"><div class="window-top"><i></i><i></i><i></i></div><div class="mock-content"><div class="mock-tile"></div><div class="mock-tile"></div><div class="mock-tile"></div><div class="mock-tile"></div></div></div></div>
+    </section>
+    <section id="gallery">
+      <div class="section-head"><div><h2>نماذج جاهزة للتجربة</h2><p>اختَر المجال لفتح تطبيق تجريبي تفاعلي.</p></div><div class="filters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="shop">متاجر</button><button class="filter" data-filter="service">خدمات</button><button class="filter" data-filter="business">أعمال</button></div></div>
+      <div class="cards" id="cards">
+        <article class="demo-card" data-kind="shop"><div class="demo-art art-food"><div class="product-shape"></div></div><div class="card-meta"><h3>مطعم ومأكولات</h3><span class="tag">مطاعم</span></div><p>قائمة وجبات، تفاصيل الأصناف، سلة طلبات ومتابعة التوصيل.</p><div class="card-actions"><button class="primary open-demo" data-demo="food">جرّب التطبيق</button><button class="outline cinema" data-demo="food">عرض سينمائي</button></div></article>
+        <article class="demo-card" data-kind="shop"><div class="demo-art art-fashion"><div class="product-shape"></div></div><div class="card-meta"><h3>متجر ملابس</h3><span class="tag">تجارة</span></div><p>ألوان ومقاسات حقيقية، تفاصيل المنتج، سلة وإتمام الطلب.</p><div class="card-actions"><button class="primary open-demo" data-demo="fashion">جرّب التطبيق</button><button class="outline cinema" data-demo="fashion">عرض سينمائي</button></div></article>
+        <article class="demo-card" data-kind="business"><div class="demo-art art-company"><div class="product-shape"></div></div><div class="card-meta"><h3>موقع شركة</h3><span class="tag">شركات</span></div><p>خدمات الشركة، المشاريع، نبذة، ونموذج تواصل واضح.</p><div class="card-actions"><button class="primary open-demo" data-demo="company">جرّب التطبيق</button><button class="outline cinema" data-demo="company">عرض سينمائي</button></div></article>
+        <article class="demo-card" data-kind="service"><div class="demo-art art-delivery"><div class="product-shape"></div></div><div class="card-meta"><h3>طلبات وتوصيل</h3><span class="tag">خدمات</span></div><p>إنشاء طلب، تأكيد العنوان، وتتبع مراحل التوصيل.</p><div class="card-actions"><button class="primary open-demo" data-demo="delivery">جرّب التطبيق</button><button class="outline cinema" data-demo="delivery">عرض سينمائي</button></div></article>
+        <article class="demo-card" data-kind="shop"><div class="demo-art art-tech"><div class="product-shape"></div></div><div class="card-meta"><h3>متجر هواتف وكاميرات</h3><span class="tag">تقنية</span></div><p>مقارنة الأجهزة والمواصفات واختيار الملحقات والشراء.</p><div class="card-actions"><button class="primary open-demo" data-demo="tech">جرّب التطبيق</button><button class="outline cinema" data-demo="tech">عرض سينمائي</button></div></article>
+        <article class="demo-card" data-kind="shop"><div class="demo-art art-books"><div class="product-shape"></div></div><div class="card-meta"><h3>مكتبة وأدوات مدرسية</h3><span class="tag">متاجر</span></div><p>كتب وحقائب وكراسات وأدوات مع سلة وطلب مباشر.</p><div class="card-actions"><button class="primary open-demo" data-demo="books">جرّب التطبيق</button><button class="outline cinema" data-demo="books">عرض سينمائي</button></div></article>
+      </div>
+    </section>
+    <section class="experience" id="cinema"><div><h2>التجربة السينمائية</h2><p>تشغيل تلقائي للتنقل بين الصفحات وتنفيذ خطوات الاستخدام، مع إمكانية الإيقاف والتدخل اليدوي في أي لحظة.</p></div><div class="experience-actions"><button class="outline" id="pauseBtn">إيقاف / متابعة</button><button class="primary" id="cinemaAll">شغّل تجربة نموذج</button></div></section>
+    <div class="section-head" id="customize"><div><h2>استوديو التخصيص</h2><p>تجهيزات التخصيص ستُربط بالمعاينة المباشرة في المرحلة التالية.</p></div></div>
+    <div class="experience" id="saved"><div><h2>تصاميم الحرفاء</h2><p>مساحة لحفظ نسخ الهوية والألوان والخطوط الخاصة بكل حريف.</p></div><button class="outline" id="saveDesign">حفظ إعدادات العرض</button></div>
+    <div class="section-head" id="preview"><div><h2>معاينة الأجهزة</h2><p>التصميم متجاوب مع الكمبيوتر والهاتف.</p></div></div>
+    <div class="experience" id="settings"><div><h2>إعدادات العرض</h2><p>الوضع الفاتح والداكن متاحان من القائمة الجانبية.</p></div><button class="outline" id="themeInline">تبديل المظهر</button></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">تجربة التطبيق</h2><button class="close" id="closeModal">×</button></div><div class="demo-screen" id="demoScreen"></div><div class="demo-controls"><button class="primary" id="nextStep">الخطوة التالية</button><button class="outline" id="autoStep">تشغيل تلقائي</button><button class="outline" id="stopAuto">إيقاف العرض</button><button class="quiet" id="resetDemo">إعادة التجربة</button></div></div></div>
+<script>
+(()=>{
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+ const sidebar=$('#sidebar');$('#menuToggle').onclick=()=>sidebar.classList.toggle('open');
+ $$('.nav button').forEach(b=>b.onclick=()=>{ $$('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const target=$('#'+b.dataset.target);if(target)target.scrollIntoView({behavior:'smooth'});sidebar.classList.remove('open')});
+ const toggleTheme=()=>{document.body.classList.toggle('dark');$('#themeBtn').textContent=document.body.classList.contains('dark')?'☼ تبديل إلى الوضع الفاتح':'◐ تبديل الوضع الفاتح / الداكن'};
+ $('#themeBtn').onclick=toggleTheme;$('#themeInline').onclick=toggleTheme;
+ $$('.filter').forEach(b=>b.onclick=()=>{$$('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('.demo-card').forEach(c=>c.style.display=b.dataset.filter==='all'||c.dataset.kind===b.dataset.filter?'':'none')});
+ const demos={
+ food:{title:'مطعم — قائمة الوجبات',steps:[['أهلاً بك في مطعمنا','اكتشف الوجبات والأطباق اليومية.'],['قائمة الطعام','🍕 بيتزا مارجريتا　　🥗 سلطة طازجة　　🍔 برغر'],['تفاصيل الوجبة','بيتزا طازجة بمكونات مختارة. أضفها إلى سلتك.'],['سلة الطلبات','تمت إضافة الوجبة. يمكنك تعديل الكمية ومراجعة المجموع.'],['تأكيد الطلب','اختر عنوان التوصيل وطريقة الدفع لإرسال الطلب.'],['تتبع الطلب','تم استلام الطلب ← قيد التحضير ← في الطريق.']]},
+ fashion:{title:'متجر الملابس — اختياراتك',steps:[['مرحباً بك في المتجر','اكتشف المجموعة الجديدة.'],['تصفح المنتجات','قميص قطني　　سترة يومية　　حذاء رياضي'],['اختيار اللون والمقاس','اللون: أخضر زيتوني / كريمي / طوبي — المقاس: S / M / L / XL'],['تفاصيل المنتج','اختر اللون والمقاس المناسبين ثم أضف المنتج للسلة.'],['سلة التسوق','المنتج جاهز. راجع اختياراتك قبل تأكيد الشراء.'],['إتمام الطلب','أدخل بيانات التوصيل وأكمل طلبك التجريبي.']]},
+ company:{title:'موقع شركة — نبذة وخدمات',steps:[['مرحباً بك','حلول عملية تساعد أعمالك على النمو.'],['خدماتنا','تصميم رقمي　تطوير مواقع　تطبيقات مخصصة'],['أعمالنا السابقة','استكشف نماذج من المشاريع والنتائج.'],['عن الشركة','فريق يجمع بين التصميم والتنفيذ وخدمة العملاء.'],['تواصل معنا','أرسل طلب استشارة وسنعاود التواصل معك.']]},
+ delivery:{title:'الطلبات والتوصيل',steps:[['ابدأ طلبك','حدد الخدمة التي تحتاجها.'],['تفاصيل الطلب','اختر العناصر والكمية وأضف ملاحظاتك.'],['العنوان','حدد موقع التسليم وبيانات التواصل.'],['تأكيد الطلب','راجع التفاصيل ثم أكد الطلب التجريبي.'],['حالة التوصيل','تم التأكيد ← تم التجهيز ← المندوب في الطريق.']]},
+ tech:{title:'متجر التقنية',steps:[['اكتشف الأجهزة','هواتف ذكية، كاميرات وملحقات.'],['مقارنة المواصفات','قارن الشاشة والذاكرة والكاميرا والبطارية.'],['اختيار الجهاز','حدد اللون والسعة والملحقات.'],['سلة المشتريات','راجع الجهاز والملحقات المختارة.'],['إتمام الشراء','أكمل بيانات الطلب التجريبي.']]},
+ books:{title:'مكتبة وأدوات مدرسية',steps:[['أهلاً بك في المكتبة','كتب مدرسية، حقائب، كراسات وأدوات.'],['الأقسام','كتب　حقائب　كراسات　أقلام　لوازم فنية'],['اختيار المنتجات','اختر المنتجات والكميات التي تحتاجها.'],['سلة المشتريات','راجع قائمة مستلزماتك.'],['تأكيد الطلب','حدد طريقة الاستلام وأرسل الطلب التجريبي.']]}
+ };
+ let current='food',step=0,timer=null;
+ function render(){const d=demos[current],s=d.steps[step];$('#modalTitle').textContent=d.title;$('#demoScreen').innerHTML='<div style="font-size:10px;color:var(--accent2);margin-bottom:10px">خطوة '+(step+1)+' من '+d.steps.length+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="demo-items"><div class="demo-item"><b>01</b>تصفح</div><div class="demo-item"><b>02</b>اختيار</div><div class="demo-item"><b>03</b>تأكيد</div></div>'}
+ function openDemo(id,auto=false){current=id;step=0;render();$('#modal').classList.add('open');if(auto)startAuto()}
+ function next(){step=(step+1)%demos[current].steps.length;render()}
+ function startAuto(){clearInterval(timer);timer=setInterval(()=>{if(step<demos[current].steps.length-1){next()}else{clearInterval(timer);timer=null;toast('انتهى العرض — يمكنك التجربة بنفسك')}} ,1900)}
+ function stopAuto(){clearInterval(timer);timer=null}
+ $$('.open-demo').forEach(b=>b.onclick=()=>openDemo(b.dataset.demo));$$('.cinema').forEach(b=>b.onclick=()=>openDemo(b.dataset.demo,true));
+ $('#nextStep').onclick=next;$('#autoStep').onclick=startAuto;$('#stopAuto').onclick=()=>{stopAuto();toast('تم إيقاف العرض التلقائي')};$('#resetDemo').onclick=()=>{stopAuto();step=0;render()};
+ $('#closeModal').onclick=()=>{stopAuto();$('#modal').classList.remove('open')};$('#modal').onclick=e=>{if(e.target===$('#modal')){$('#closeModal').click()}};
+ $('#startBtn').onclick=()=>openDemo('fashion',true);$('#cinemaAll').onclick=()=>openDemo('food',true);$('#pauseBtn').onclick=()=>{if(timer){stopAuto();toast('العرض متوقف — يمكنك المتابعة يدوياً')}else{startAuto();toast('تم استئناف العرض')}};$('#previewBtn').onclick=()=>{$('#preview').scrollIntoView({behavior:'smooth'});toast('المعاينة متجاوبة مع الهاتف والكمبيوتر')};$('#browseBtn').onclick=()=>$('#gallery').scrollIntoView({behavior:'smooth'});$('#howBtn').onclick=()=>toast('اختر نموذجاً: تجربة يدوية أو عرض تلقائي قابل للإيقاف.') ;$('#saveDesign').onclick=()=>toast('سيتم تفعيل حفظ التصاميم ضمن استوديو التخصيص.');
+})();
+</script>
+</body>
+</html>
