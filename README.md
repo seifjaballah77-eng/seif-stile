@@ -1,19 +1,31 @@
 # SEIF SHOWCASE
 
-A responsive, interactive showcase for presenting custom app and website concepts to clients.
+A responsive Arabic RTL interactive showroom for presenting app and website concepts to clients.
 
-## Current foundation
-- Arabic RTL interface with responsive floating sidebar.
-- Warm editorial light theme and matte slate dark theme.
-- Gallery of six demo categories: restaurant, fashion, company, delivery, technology, and school supplies.
-- Interactive demo flows with manual step controls and automatic cinematic playback.
-- Mobile-friendly layout and reduced-motion support.
+## Current features
+- Floating glass sidebar, layered glass panels, soft reflections and responsive layouts.
+- Warm light and matte dark themes.
+- Six interactive demo categories: restaurant, fashion, company, delivery, technology, and school supplies.
+- Live product selection, add-to-cart interactions, cart totals, demo checkout and order/contact feedback.
+- Cinematic step timeline with manual navigation, autoplay, pause/resume, reset and speed selection.
+- Magnetic spotlight and subtle 3D tilt on gallery cards.
+- CSS ripple feedback, staggered content reveal, floating glass notifications and ghost cursor during autoplay.
+- Built-in Web Audio API sound cues; no external sound files required.
+- Floating draggable customization panel with accent color, font size, glass opacity, blur, button radius and theme controls.
+- Save multiple visual presets in local browser storage.
+- X-Ray layout inspection mode and reduced-motion support.
 
 ## Run
 Open `index.html` in a modern browser. No build step or package installation is required.
 
-## Next development milestones
-1. Build full domain-specific interactions (product variants, cart totals, checkout forms, order tracking).
-2. Add a floating customization studio with live theme controls and saved client presets.
-3. Add real device preview frames and richer cinematic playback controls.
-4. Expand the gallery with more reusable demo categories.
+## Notes
+- Checkout, contact forms and orders are demonstration-only; no payment, shipping or server submission occurs.
+- Customization presets are stored locally in the browser using localStorage.
+- Google Fonts are imported for typography; the system font fallback remains available offline.
+- Audio playback begins after a user interaction, as required by modern browser autoplay policies.
+
+## Next milestones
+1. Expand each demo into deeper domain-specific screens and richer product data.
+2. Add saved preset selection, rename, delete and export/import.
+3. Add more client industries and reusable demo templates.
+4. Add a polished device-frame preview and configurable cinematic scripts.
