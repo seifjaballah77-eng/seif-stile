@@ -234,6 +234,29 @@ body.dark{--glass-strong:rgba(36,40,37,.58);--glass-edge:rgba(255,255,255,.14);-
  #immersiveExperience *,#immersiveExperience *:before,#immersiveExperience *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
+
+/* FX PRESETS — lightweight, optional and category-aware */
+:root{--fx-spotlight:1;--fx-duration:.35s}
+body.fx-off .demo-card:before,body.fx-off .demo-card:after{display:none!important}
+body.fx-off .demo-card,body.fx-off .btn,body.fx-off .product{transition:none!important}
+body.fx-spotlight .demo-card:before{opacity:var(--spot-opacity,0);background:radial-gradient(320px circle at var(--fx-x,50%) var(--fx-y,50%),rgba(255,255,255,.17),transparent 70%)}
+body.fx-spotlight .demo-card.fx-pointed:before{opacity:1}
+body.fx-tactile .btn:active,body.fx-tactile .action-btn:active,body.fx-tactile .product button:active{transform:scale(.96)}
+body.fx-expand .demo-card.fx-open{border-radius:12px;transform:translateY(-3px);box-shadow:var(--shadow)}
+body.fx-scrollmask .customizer{mask-image:linear-gradient(to bottom,transparent,#000 15px,#000 calc(100% - 15px),transparent)}
+.fx-settings-trigger{position:fixed;right:18px;bottom:18px;z-index:120;border:1px solid var(--line);border-radius:16px;padding:11px 14px;background:var(--panel);color:var(--ink);box-shadow:var(--float-shadow);backdrop-filter:blur(18px);font-size:11px}
+.fx-settings{position:fixed;right:18px;bottom:70px;width:min(310px,calc(100vw - 36px));z-index:121;padding:16px;border:1px solid var(--glass-edge);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:var(--float-shadow);backdrop-filter:blur(22px) saturate(150%);display:none}
+.fx-settings.open{display:block;animation:modalIn .25s ease-out}
+.fx-settings-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fx-settings-head b{font-size:13px}.fx-settings-head button{border:0;background:var(--soft);border-radius:9px;padding:5px 9px}
+.fx-preset-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 13px}
+.fx-preset-row button,.fx-toggle{border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);padding:8px 10px;font-size:10px}
+.fx-preset-row button.active{background:var(--accent);color:white;border-color:var(--accent)}
+.fx-toggle-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.fx-toggle{display:flex;justify-content:space-between;align-items:center;text-align:right}
+.fx-toggle[aria-pressed=true]{background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.35)}
+@media(prefers-reduced-motion:reduce){.fx-settings.open{animation:none}body.fx-spotlight .demo-card:before{display:none!important}}
+
 </style></head>
 <body>
 <svg id="goo-filter" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></svg>
@@ -472,5 +495,43 @@ $('.cinema').forEach(b=>b.onclick=()=>openImmersive(b.dataset.demo,true));
 $('#startBtn').onclick=()=>openImmersive('fashion',true);$('#cinemaAll').onclick=()=>openImmersive('food',true);
 
 updateIsland('SEIF SHOWCASE · جاهز للتجربة');$('#floatPlay').textContent='▶';
+
+/* Optional FX control layer. Preferences are local to this browser. */
+const fxDefaults={spotlight:true,tactile:true,expand:true,scrollmask:false};
+let fxState={...fxDefaults,...(JSON.parse(localStorage.getItem('seif-fx-presets')||'{}'))};
+const fxPresets={
+ calm:{spotlight:false,tactile:true,expand:false,scrollmask:false},
+ balanced:{spotlight:true,tactile:true,expand:true,scrollmask:false},
+ showcase:{spotlight:true,tactile:true,expand:true,scrollmask:true},
+ restaurant:{spotlight:true,tactile:true,expand:true,scrollmask:false},
+ retail:{spotlight:true,tactile:true,expand:true,scrollmask:true},
+ services:{spotlight:false,tactile:true,expand:false,scrollmask:false}
+};
+function applyFx(){
+ document.body.classList.toggle('fx-off',window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+ document.body.classList.toggle('fx-spotlight',!!fxState.spotlight);
+ document.body.classList.toggle('fx-tactile',!!fxState.tactile);
+ document.body.classList.toggle('fx-expand',!!fxState.expand);
+ document.body.classList.toggle('fx-scrollmask',!!fxState.scrollmask);
+ localStorage.setItem('seif-fx-presets',JSON.stringify(fxState));
+ document.querySelectorAll('.fx-toggle').forEach(b=>{const k=b.dataset.fx;b.setAttribute('aria-pressed',String(!!fxState[k]));const s=b.querySelector('span');if(s)s.textContent=fxState[k]?'مفعّل':'متوقف'});
+}
+function categoryPreset(){
+ const map={food:'restaurant',delivery:'restaurant',fashion:'retail',books:'retail',tech:'retail',company:'services'};
+ return map[typeof current!=='undefined'?current:'']||'balanced';
+}
+const fxPanel=document.createElement('section');fxPanel.className='fx-settings';fxPanel.setAttribute('aria-label','إعدادات المؤثرات');
+fxPanel.innerHTML='<div class="fx-settings-head"><b>مؤثرات العرض</b><button type="button" id="fxClose">إغلاق</button></div><div style="font-size:10px;color:var(--muted)">اختر إعداداً جاهزاً أو تحكم بكل مؤثر.</div><div class="fx-preset-row"><button data-preset="calm">هادئ</button><button data-preset="balanced">متوازن</button><button data-preset="showcase">استعراضي</button><button data-preset="category">حسب التطبيق</button></div><div class="fx-toggle-list"><button class="fx-toggle" data-fx="spotlight"><span></span> إضاءة البطاقة</button><button class="fx-toggle" data-fx="tactile"><span></span> استجابة الأزرار</button><button class="fx-toggle" data-fx="expand"><span></span> تمدد البطاقة</button><button class="fx-toggle" data-fx="scrollmask"><span></span> تلاشي التمرير</button></div>';
+const fxTrigger=document.createElement('button');fxTrigger.className='fx-settings-trigger';fxTrigger.type='button';fxTrigger.textContent='✦ المؤثرات';
+document.body.append(fxPanel,fxTrigger);
+fxTrigger.addEventListener('click',()=>fxPanel.classList.toggle('open'));
+fxPanel.querySelector('#fxClose').addEventListener('click',()=>fxPanel.classList.remove('open'));
+fxPanel.querySelectorAll('[data-fx]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.fx;fxState[k]=!fxState[k];applyFx()}));
+fxPanel.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const name=b.dataset.preset;fxState={...(fxPresets[name==='category'?categoryPreset():name]||fxPresets.balanced)};applyFx();fxPanel.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('active',x===b))}));
+document.addEventListener('pointermove',e=>{const card=e.target.closest&&e.target.closest('.demo-card');if(!card)return;const r=card.getBoundingClientRect();card.style.setProperty('--fx-x',(e.clientX-r.left)+'px');card.style.setProperty('--fx-y',(e.clientY-r.top)+'px');card.classList.add('fx-pointed')},{passive:true});
+document.addEventListener('pointerout',e=>{const card=e.target.closest&&e.target.closest('.demo-card');if(card&&!card.contains(e.relatedTarget))card.classList.remove('fx-pointed')});
+document.addEventListener('click',e=>{const card=e.target.closest&&e.target.closest('.demo-card');if(card&&fxState.expand&&!e.target.closest('button'))card.classList.toggle('fx-open')});
+applyFx();
+
 })();
 </script></body></html>
