@@ -12,6 +12,9 @@ A responsive Arabic RTL interactive showroom for presenting app and website conc
 - CSS ripple feedback, staggered content reveal, floating glass notifications and ghost cursor during autoplay.
 - Built-in Web Audio API sound cues; no external sound files required.
 - Floating draggable customization panel with accent color, font size, glass opacity, blur, button radius and theme controls.
+- Live customization bridge: accent/background/text colors, font family/size, theme and button radius update the full-screen app demo immediately, including during the cinematic walkthrough.
+- Client design profiles: save named client specifications locally, apply them again, copy/share the JSON specification, export one profile or the complete collection.
+- Expanded full-screen domain demos for restaurants, fashion, delivery, company services, phones/cameras/audio gear, and school bags/notebooks/stationery.
 - Save multiple visual presets in local browser storage.
 - X-Ray layout inspection mode and reduced-motion support.
 
@@ -20,7 +23,8 @@ Open `index.html` in a modern browser. No build step or package installation is 
 
 ## Notes
 - Checkout, contact forms and orders are demonstration-only; no payment, shipping or server submission occurs.
-- Customization presets are stored locally in the browser using localStorage.
+- Client profiles and customization presets are stored locally in the browser using localStorage; they remain on the same browser/device unless exported or shared.
+- Exported client specifications are JSON handoff documents for implementation planning; they do not create a production app or backend.
 - Google Fonts are imported for typography; the system font fallback remains available offline.
 - Audio playback begins after a user interaction, as required by modern browser autoplay policies.
 
