@@ -5,12 +5,12 @@
 <meta name="theme-color" content="#f5f3ee"><title>SEIF SHOWCASE — Interactive Studio</title>
 <meta name="description" content="معرض تفاعلي حيّ لتجربة التطبيقات قبل تنفيذها.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
 :root{--bg:#f5f3ee;--panel:rgba(255,254,250,.78);--solid:#fffefa;--soft:#ebe8e0;--ink:#22231f;--muted:#77786f;--line:rgba(75,75,65,.13);--accent:#385748;--accent-rgb:56,87,72;--warm:#bd6848;--shadow:0 20px 60px rgba(38,36,28,.10);--glass:rgba(255,255,255,.58);--radius:21px;--blur:18px;--font-size:14px;--btn-radius:13px;--tilt:1;--motion:1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","DM Sans",sans-serif;font-size:var(--font-size);min-height:100vh;overflow-x:hidden;transition:background .5s,color .5s}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;font-size:var(--font-size);min-height:100vh;overflow-x:hidden;transition:background .5s,color .5s}
 button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .shell{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}.sidebar{height:100vh;position:sticky;top:0;padding:23px 16px;border-left:1px solid var(--line);background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--blur)) saturate(150%);box-shadow:inset 0 1px 1px rgba(255,255,255,.18);display:flex;flex-direction:column;z-index:20;transition:transform .55s cubic-bezier(.22,1,.36,1)}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 25px}.brand-mark{width:40px;height:40px;border-radius:14px;background:var(--accent);color:white;display:grid;place-items:center;font:700 17px "DM Sans";box-shadow:0 7px 18px rgba(var(--accent-rgb),.2)}.brand strong{display:block;font:700 15px "DM Sans";letter-spacing:1.3px;direction:ltr}.brand small{display:block;color:var(--muted);font:10px "DM Sans";letter-spacing:2px;margin-top:4px;direction:ltr}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 25px}.brand-mark{width:40px;height:40px;border-radius:14px;background:var(--accent);color:white;display:grid;place-items:center;font:700 17px Tahoma;box-shadow:0 7px 18px rgba(var(--accent-rgb),.2)}.brand strong{display:block;font:700 15px "DM Sans";letter-spacing:1.3px;direction:ltr}.brand small{display:block;color:var(--muted);font:10px "DM Sans";letter-spacing:2px;margin-top:4px;direction:ltr}
 .nav-label{font-size:10px;color:#99958c;padding:12px 13px 8px;letter-spacing:1px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;color:var(--muted);text-align:right;padding:12px;border-radius:13px;display:flex;align-items:center;gap:12px;font-size:12px;transition:background .35s cubic-bezier(.22,1,.36,1),transform .35s}.nav button:hover{background:var(--soft);transform:translateX(-3px)}.nav button.active{background:rgba(var(--accent-rgb),.11);color:var(--accent);font-weight:700;border-color:rgba(var(--accent-rgb),.09)}.ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.side-note{padding:13px;background:var(--soft);border-radius:15px;font-size:10px;color:var(--muted);line-height:1.9}.theme-btn{margin-top:9px;width:100%;border:1px solid var(--line);background:transparent;border-radius:13px;padding:10px;text-align:right;font-size:11px}
 main{min-width:0;padding:26px clamp(17px,4vw,55px) 85px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:42px}.crumb{color:var(--muted);font-size:11px}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border-radius:var(--btn-radius);padding:10px 15px;font-size:11px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .35s,background .3s}.btn:active{transform:scale(.95)}.primary{background:var(--accent);color:white;border-color:var(--accent);box-shadow:0 7px 18px rgba(var(--accent-rgb),.16)}.quiet{background:transparent}.menu-toggle{display:none}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:25px;align-items:center;margin-bottom:39px}.eyebrow{color:var(--warm);font:600 10px "DM Sans";letter-spacing:1.8px}.hero h1{font-size:clamp(30px,4vw,49px);line-height:1.35;letter-spacing:-1.3px;margin:13px 0}.hero p{color:var(--muted);line-height:2;font-size:13px;max-width:580px}.hero-visual{min-height:235px;border-radius:27px;padding:20px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--soft),rgba(var(--accent-rgb),.10));border:1px solid var(--line)}.hero-visual:after{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 70% 35%,rgba(255,255,255,.55),transparent 35%);pointer-events:none}.mini-window{width:88%;background:var(--panel);border:1px solid rgba(255,255,255,.65);border-top:1px solid rgba(255,255,255,.85);border-radius:16px;padding:13px;box-shadow:var(--shadow),inset 0 1px 1px #ffffff88;backdrop-filter:blur(18px);transform:rotate(-3deg);position:relative;z-index:1}.window-top{display:flex;gap:5px;padding-bottom:10px;border-bottom:1px solid var(--line)}.window-top i{width:7px;height:7px;border-radius:50%;background:#c9c3b8}.mock-content{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px}.mock-tile{height:70px;border-radius:10px;background:#e9e4d9}.mock-tile:nth-child(2){background:#dce5dc}.mock-tile:nth-child(3){background:#ead6c9}.mock-tile:nth-child(4){background:#dfe3e7}
@@ -257,6 +257,27 @@ body.fx-scrollmask .customizer{mask-image:linear-gradient(to bottom,transparent,
 .fx-toggle[aria-pressed=true]{background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.35)}
 @media(prefers-reduced-motion:reduce){.fx-settings.open{animation:none}body.fx-spotlight .demo-card:before{display:none!important}}
 
+
+/* PERFORMANCE BASELINE — prioritize responsiveness on low-end devices */
+html{scroll-behavior:auto}
+body{font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+.demo-card,.glass-panel,.experience,.sidebar,.customizer,.toast,.modal,.float-rail,.glass-island,.fx-settings,.mini-window,.btn{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+.demo-card,.glass-panel,.experience{box-shadow:0 3px 12px rgba(30,32,28,.045)!important}
+.demo-card{transform:none!important;transform-style:flat!important;transition:transform .18s ease,border-color .18s ease!important}
+.demo-card:hover{transform:translateY(-2px)!important}
+.demo-card:before{transition:opacity .16s ease!important}
+.product,.product-visual span,.product-shape{transition:transform .18s ease!important}
+.sidebar,.customizer,.modal,.toast,.float-rail,.glass-island{box-shadow:0 8px 24px rgba(30,32,28,.10)!important}
+.ripple,.ghost-cursor,.loupe{display:none!important}
+@media(max-width:700px),(prefers-reduced-motion:reduce){
+ .demo-card:hover,.product:hover{transform:none!important}
+ .demo-card:before{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style></head>
 <body>
 <svg id="goo-filter" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></svg>
@@ -528,10 +549,34 @@ fxTrigger.addEventListener('click',()=>fxPanel.classList.toggle('open'));
 fxPanel.querySelector('#fxClose').addEventListener('click',()=>fxPanel.classList.remove('open'));
 fxPanel.querySelectorAll('[data-fx]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.fx;fxState[k]=!fxState[k];applyFx()}));
 fxPanel.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const name=b.dataset.preset;fxState={...(fxPresets[name==='category'?categoryPreset():name]||fxPresets.balanced)};applyFx();fxPanel.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('active',x===b))}));
-document.addEventListener('pointermove',e=>{const card=e.target.closest&&e.target.closest('.demo-card');if(!card)return;const r=card.getBoundingClientRect();card.style.setProperty('--fx-x',(e.clientX-r.left)+'px');card.style.setProperty('--fx-y',(e.clientY-r.top)+'px');card.classList.add('fx-pointed')},{passive:true});
+
 document.addEventListener('pointerout',e=>{const card=e.target.closest&&e.target.closest('.demo-card');if(card&&!card.contains(e.relatedTarget))card.classList.remove('fx-pointed')});
 document.addEventListener('click',e=>{const card=e.target.closest&&e.target.closest('.demo-card');if(card&&fxState.expand&&!e.target.closest('button'))card.classList.toggle('fx-open')});
 applyFx();
+
+
+/* Low-cost media loading and pointer work */
+function optimizeShowcaseMedia(){
+ const imgs=document.querySelectorAll('#immersiveApp img');
+ imgs.forEach((img,i)=>{img.loading=i===0?'eager':'lazy';img.decoding='async';img.fetchPriority=i===0?'high':'low'});
+}
+if(typeof immersiveApp!=='undefined'){
+ const mediaObserver=new MutationObserver(()=>optimizeShowcaseMedia());
+ mediaObserver.observe(immersiveApp,{childList:true,subtree:true});
+ optimizeShowcaseMedia();
+}
+let fxPointerFrame=0,fxPointerEvent=null;
+document.addEventListener('pointermove',e=>{
+ if(!fxState.spotlight||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ fxPointerEvent=e;
+ if(fxPointerFrame)return;
+ fxPointerFrame=requestAnimationFrame(()=>{
+  fxPointerFrame=0;
+  const target=fxPointerEvent&&fxPointerEvent.target;
+  const card=target&&target.closest?target.closest('.demo-card'):null;
+  if(card){const r=card.getBoundingClientRect();card.style.setProperty('--fx-x',(fxPointerEvent.clientX-r.left)+'px');card.style.setProperty('--fx-y',(fxPointerEvent.clientY-r.top)+'px');card.classList.add('fx-pointed')}
+ });
+},{passive:true});
 
 })();
 </script></body></html>
